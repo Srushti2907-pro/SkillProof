@@ -135,7 +135,22 @@ Open the local URL displayed by Vite in your browser.
 - Skill proficiency levels.
 - Portfolio customisation.
 - Deployment for public access.
+## Screenshots
 
+### Homepage
+![SkillProof Homepage](screenshots/01-homepage.png)
+
+### Login Page
+![Login Page](screenshots/02-login.png)
+
+### Student Dashboard
+![Dashboard](screenshots/03-Dashboard-overview.png)
+
+### Projects and Certificates
+![Projects and Certificates](screenshots/04-projects-cerrtificates.png)
+
+### Public Portfolio
+![Public Portfolio](screenshots/05-public-portfolio.png)
 ## Author
 
 **Srushti Petkar**
