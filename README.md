@@ -160,3 +160,41 @@ GitHub: [Srushti2907-pro](https://github.com/Srushti2907-pro)
 ---
 
 *SkillProof – Show Your Skills. Prove Your Growth.*
+## AI Development Experience – Code0
+
+I used the Code0 VS Code extension during the development of SkillProof to improve code quality, review security, and understand the project structure.
+
+### Development Activities
+
+**1. Repository Setup and Instructions**
+- Used Code0 `/init` to generate repository-specific Copilot instructions.
+- It documented the project architecture, development commands, and coding conventions.
+- I reviewed the generated instructions.
+
+**2. Backend Security Review**
+- Used Code0 to review the backend for security and validation issues.
+- It identified areas for improvement, including public profile data exposure, weak registration validation, and API error handling.
+- I reviewed the suggestions and selected improvements relevant to my project.
+
+**3. Authentication and Public Portfolio Improvements**
+- Used Code0 to help improve registration and login input validation.
+- Updated the public portfolio route to return only the required profile fields instead of exposing unnecessary account information.
+- Reviewed and applied the suggested changes.
+
+### Independent Testing and Verification
+
+I independently tested the important changes:
+- Verified that existing user login still works.
+- Tested registration with a weak password and confirmed that it is rejected.
+- Tested an invalid email address and confirmed that validation works.
+- Opened the public portfolio and verified that the profile, skills, projects, and certificates are displayed correctly.
+
+Code0 assisted with development and review, while I reviewed the suggestions, applied the changes, and manually tested the results.
+
+## Known Limitations
+
+- No automated test suite is currently implemented.
+- Password reset and email verification are not available.
+- JWT tokens are stored in browser localStorage.
+- Login rate limiting and advanced API security controls are not implemented.
+- The application is currently configured for local development and has not been deployed publicly.
