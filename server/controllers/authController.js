@@ -2,19 +2,36 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Student Registration
 exports.registerUser = async (req, res) => {
     try {
         const { name, email, password, course, college } = req.body;
+        const normalizedEmail =
+            typeof email === "string" ? email.trim().toLowerCase() : "";
 
-        if (!name || !email || !password) {
+        if (!name || !EMAIL_REGEX.test(normalizedEmail)) {
             return res.status(400).json({
-                message: "Please fill all required fields"
+                message: !name
+                    ? "Please fill all required fields"
+                    : "Please enter a valid email address"
             });
         }
 
-        const existingUser = await User.findOne({ email });
+        const hasStrongPassword =
+            typeof password === "string" &&
+            password.length >= 8 &&
+            /[A-Za-z]/.test(password) &&
+            /\d/.test(password);
+
+        if (!hasStrongPassword) {
+            return res.status(400).json({
+                message: "Password must be at least 8 characters and include a letter and a number"
+            });
+        }
+
+        const existingUser = await User.findOne({ email: normalizedEmail });
 
         if (existingUser) {
             return res.status(400).json({
@@ -26,7 +43,7 @@ exports.registerUser = async (req, res) => {
 
         const user = await User.create({
             name,
-            email,
+            email: normalizedEmail,
             password: hashedPassword,
             course,
             college
@@ -48,12 +65,29 @@ exports.registerUser = async (req, res) => {
     }
 };
 
+
 // Student Login
 exports.loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
+        const normalizedEmail =
+            typeof email === "string" ? email.trim().toLowerCase() : "";
+if (
+    !EMAIL_REGEX.test(normalizedEmail) ||
+    typeof password !== "string" ||
+    password.length === 0
+) {
+    return res.status(400).json({
+        message: "Invalid email or password"
+    });
+}
+        if (!EMAIL_REGEX.test(normalizedEmail)) {
+            return res.status(400).json({
+                message: "Invalid email or password"
+            });
+        }
 
-        const user = await User.findOne({ email });
+        const user = await User.findOne({ email: normalizedEmail });
 
         if (!user) {
             return res.status(400).json({

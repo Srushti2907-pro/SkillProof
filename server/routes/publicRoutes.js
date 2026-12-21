@@ -9,8 +9,7 @@ const Certificate = require("../models/Certificate");
 router.get("/:id", async (req, res) => {
     try {
         const user = await User.findById(req.params.id)
-            .select("-password");
-
+    .select("name course college about skills");
         if (!user) {
             return res.status(404).json({
                 message: "Student not found"
